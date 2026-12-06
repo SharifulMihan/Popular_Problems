@@ -12,37 +12,27 @@ const int MOD = 1e9 + 7;
  
 ll n,t,medianInx;
 ll machine[N];
- 
 bool possible(ll val){
     ll oper = t;
     ll arr[N];
     memcpy(arr,machine,sizeof(machine));
- 
     arr[medianInx] += val;
     oper -= val;
     if(oper < 0) return false;
- 
-    
- 
     for (ll i = medianInx+1; i < n; ++i)
     {
         if(arr[i] < arr[i-1]){
             if(oper - (arr[i-1] - arr[i]) >= 0){
                 //cout<<"Hello: "<<val<<" "<<arr[i]<<" "<<arr[i-1]<<endl;
                 oper -= (arr[i-1] - arr[i]);
-                arr[i] += (arr[i-1] - arr[i]);
-                
-                
+                arr[i] += (arr[i-1] - arr[i]);  
             }
-            else return false;
-            
+            else return false;  
         }
- 
- 
     }
     return true;
 }
- 
+//TTTTTTFFFFFFF
 void solve()
 {
    cin>>n>>t;
